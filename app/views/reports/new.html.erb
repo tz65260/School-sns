@@ -1,0 +1,49 @@
+<h1 class="title">🚨 投稿を通報</h1>
+
+<div class="message">
+
+  <h3>
+    <%= @post.user_name %> さんの投稿
+  </h3>
+
+  <p>
+    <%= @post.content %>
+  </p>
+
+  <%= form_with url: "/posts/#{@post.id}/report",
+      method: :post do %>
+
+    <p>
+      通報理由を選んでください。
+    </p>
+
+    <label>
+      <%= radio_button_tag :reason, "不適切な内容", false, required: true %>
+      不適切な内容
+    </label>
+
+    <br>
+
+    <label>
+      <%= radio_button_tag :reason, "迷惑行為" %>
+      迷惑行為
+    </label>
+
+    <br>
+
+    <label>
+      <%= radio_button_tag :reason, "その他" %>
+      その他
+    </label>
+
+    <br><br>
+
+    <%= submit_tag "通報する" %>
+
+  <% end %>
+
+  <br>
+
+  <%= link_to "キャンセル", posts_path %>
+
+</div>

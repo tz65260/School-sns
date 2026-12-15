@@ -1,0 +1,45 @@
+<h1>投稿を編集</h1>
+
+<% if flash[:alert] %>
+  <div class="error-message">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<form action="/posts/<%= @post.id %>"
+      method="post"
+      enctype="multipart/form-data">
+
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+  <input type="hidden" name="_method" value="patch">
+
+  <textarea name="content"><%= @post.content %></textarea>
+
+  <% if @post.images.attached? %>
+    <p>現在の画像</p>
+
+    <%= image_tag @post.images,
+        style: "max-width:250px; border-radius:10px;" %>
+  <% end %>
+
+  <p>画像を変更</p>
+
+  <input
+    type="file"
+    name="images"
+    accept="images*">
+
+  <br>
+
+  <button type="submit">
+    保存
+  </button>
+
+</form>
+
+<% if @post.post_type == "交流" %>
+  <a href="/posts">戻る</a>
+<% else %>
+  <a href="/announcements">戻る</a>
+<% end %>

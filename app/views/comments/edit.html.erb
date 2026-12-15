@@ -1,0 +1,29 @@
+<h1>コメントを編集</h1>
+
+<% if flash[:alert] %>
+  <div class="error-message">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<form action="/comments/<%= @comment.id %>" method="post">
+
+  <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+  <input type="hidden" name="_method" value="patch">
+
+  <textarea name="content"><%= @comment.content %></textarea>
+
+  <br>
+
+  <button type="submit">
+    保存
+  </button>
+
+</form>
+
+<% if @comment.post.post_type == "交流" %>
+  <a href="/posts">戻る</a>
+<% else %>
+  <a href="/announcements">戻る</a>
+<% end %>

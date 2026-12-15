@@ -1,0 +1,72 @@
+<%= turbo_stream.replace "comments_post_#{@post.id}" do %>
+
+  <%= turbo_frame_tag "comments_post_#{@post.id}" do %>
+
+    <!-- コメント数 -->
+    <h4>
+      💬 <%= @post.comments.count %>件
+    </h4>
+
+    <!-- コメント一覧 -->
+    <% @post.comments.each do |comment| %>
+
+      <div class="comment">
+
+        <strong>
+          <%= comment.user.user_name %>
+        </strong>
+
+        <p>
+          <%= comment.content %>
+        </p>
+
+        <small>
+          <%= comment.created_at.strftime("%m/%d %H:%M") %>
+
+          <% if comment.updated_at != comment.created_at %>
+            （編集済み）
+          <% end %>
+        </small>
+
+        <% if comment.user == current_user %>
+
+          <%= link_to "✏️",
+              edit_comment_path(comment),
+              data: { turbo_frame: "_top" },
+              class: "comment-edit-btn" %>
+          <%= link_to "🗑️",
+              comment_path(comment),
+              data: { turbo_method: :delete },
+              class: "comment-delete-btn" %>
+
+        <% end %>
+
+      </div>
+
+    <% end %>
+
+    <!-- コメント投稿フォーム -->
+    <form
+      action="/posts/<%= @post.id %>/comments"
+      method="post"
+    >
+
+      <%= hidden_field_tag :authenticity_token,
+          form_authenticity_token %>
+
+      <input
+        type="text"
+        name="content"
+        class="comment-input"
+        placeholder="コメントを書く"
+      >
+
+      <button type="submit">
+        送信
+      </button>
+
+    </form>
+
+  <% end %>
+
+<% end %>

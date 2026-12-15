@@ -1,0 +1,293 @@
+<h1 class="title">💬 交流</h1>
+
+<!-- 検索 -->
+
+<form action="/posts" method="get" class="search-form">
+  <input
+    type="text"
+    name="keyword"
+    value="<%= params[:keyword] %>"
+    placeholder="交流の投稿を検索"
+    class="search-input"
+  >
+  <button type="submit">
+    検索
+  </button>
+</form>
+
+<!-- エラーメッセージ -->
+
+<% if flash[:alert] %>
+
+  <div class="error-message">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<!-- 通知メッセージ -->
+
+<% if flash[:notice] %>
+
+  <div class="notice-message">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<!-- ユーザーメニュー -->
+
+<div class="user-menu">
+
+  <p>
+    ログイン中: <%= current_user.user_name %>
+  </p>
+
+  <p>
+    <%= link_to "プロフィール", "/profile" %>
+  </p>
+
+  <p>
+    <%= link_to "🏠 ホームに戻る", "/home" %>
+  </p>
+
+<%= button_to "ログアウト",
+destroy_user_session_path,
+method: :delete %>
+
+</div>
+
+<!-- 検索結果がない場合 -->
+
+<% if @posts.empty? %>
+
+  <p class="no-result">
+    交流の投稿がありません。
+  </p>
+
+<% end %>
+
+<!-- 投稿一覧 -->
+
+<div class="chat-box">
+
+<% @posts.each do |post| %>
+
+<!-- 交流だけ表示 -->
+<% next unless post.post_type == "交流" %>
+
+<div class="post-type">
+</div>
+
+
+<div class="message">
+
+  <!-- ユーザー情報 -->
+  <% user = User.find_by(user_name: post.user_name) %>
+
+  <div class="post-user">
+
+  <% if user&.icon_type == "boy" %>
+
+    <%= image_tag "/icon_boy.png",
+        width: 45,
+        height: 45,
+        class: "post-icon" %>
+
+  <% elsif user&.icon_type == "girl" %>
+
+    <%= image_tag "/icon_girl.png",
+        width: 45,
+        height: 45,
+        class: "post-icon" %>
+
+  <% else %>
+
+    <%= image_tag "/icon_none.png",
+        width: 45,
+        height: 45,
+        class: "post-icon" %>
+
+  <% end %>
+
+  <h3>
+    <%= post.user_name %>
+  </h3>
+
+</div>
+
+
+  <!-- 投稿内容 -->
+  <p>
+    <%= post.content %>
+  </p>
+
+
+  <!-- 投稿画像 -->
+ <% if post.images.attached? %>
+    <% post.images.each do |image| %>
+      <%= link_to url_for(image), target: "_blank" do %>
+        <%= image_tag image,
+            style: "max-width: 100px; max-height: 100px; object-fit: contain;" %>
+      <% end %>
+    <% end %>
+  <% end %>
+
+
+  <!-- いいね -->
+  <%= render "likes", post: post %>
+
+ <%= turbo_frame_tag "comments_post_#{post.id}" do %>
+  <!-- コメント数 -->
+  <h4>
+    💬 <%= post.comments.count %>件
+  </h4>
+
+  <!-- コメント一覧 -->
+  <% post.comments.each do |comment| %>
+
+    <div class="comment">
+
+      <strong>
+        <%= comment.user.user_name %>
+      </strong>
+
+      <p>
+        <%= comment.content %>
+      </p>
+
+      <small>
+
+        <%= comment.created_at.strftime("%m/%d %H:%M") %>
+
+        <% if comment.updated_at != comment.created_at %>
+          （編集済み）
+        <% end %>
+
+      </small>
+
+
+      <!-- 自分のコメントだけ編集・削除 -->
+      <% if comment.user == current_user %>
+
+        <%= link_to "✏️",
+            edit_comment_path(comment),
+            data: { turbo_frame: "_top" },
+            class: "comment-edit-btn" %>
+        <%= link_to "🗑️",
+            comment_path(comment),
+            data: { turbo_method: :delete },
+            class: "comment-delete-btn" %>
+
+      <% end %>
+
+    </div>
+
+  <% end %>
+
+
+  <!-- コメント投稿フォーム -->
+
+<form
+  action="/posts/<%= post.id %>/comments"
+  method="post"
+  data-controller="ng-word"
+  data-ng-word-words-value="<%= NG_WORDS.to_json %>"
+>
+
+
+  <%= hidden_field_tag :authenticity_token,
+      form_authenticity_token %>
+
+  <input
+    type="text"
+    name="content"
+    class="comment-input"
+    placeholder="コメントを書く"
+    data-ng-word-target="input"
+    data-action="input->ng-word#check"
+  >
+
+  <p
+    class="ng-word-warning"
+    style="display: none;"
+  ></p>
+
+  <button type="submit">
+    送信
+  </button>
+
+</form>
+<% end %>
+
+  <!-- 投稿日時 -->
+  <small>
+
+    <%= post.created_at.strftime("%Y/%m/%d %H:%M") %>
+
+    <% if post.updated_at != post.created_at %>
+      （編集済み）
+    <% end %>
+
+  </small>
+
+
+  <!-- 自分の投稿だけ編集・削除 -->
+<% if post.user_name == current_user.user_name %>
+
+  <%= link_to "編集",
+      edit_post_path(post) %>
+
+  <%= button_to "削除",
+      post_path(post),
+      method: :delete,
+      form: { data: { turbo: true } } %>
+
+<% else %>
+
+  <!-- 他の人の投稿だけ通報 -->
+  <%= link_to "🚨 通報",
+    new_report_path(post_id: post.id) %>
+
+<% end %>
+</div>
+
+<% end %>
+
+</div>
+
+<!-- 交流投稿フォーム -->
+
+<p class="post-form-label">
+  💬 交流を投稿
+</p>
+
+<form
+  action="/posts"
+  method="post"
+  enctype="multipart/form-data"
+  class="message-form"
+>
+
+<%= hidden_field_tag :authenticity_token,
+form_authenticity_token %>
+
+<input
+  type="text"
+  name="message"
+  placeholder="メッセージを入力"
+  class="message-input"
+  required
+>
+
+
+<input
+type="file"
+name="image"
+accept="image/*"
+
+>
+
+  <button type="submit" class="send-button">
+    送信
+  </button>
+
+</form>

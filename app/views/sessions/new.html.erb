@@ -1,0 +1,53 @@
+<div class="login-container">
+  <h1>学校用SNS</h1>
+
+  <% if flash[:notice] %>
+    <p class="success-message">
+      <% if flash[:notice] == "Signed out successfully." %>
+        ログアウトしました
+      <% elsif flash[:notice] == "You are already signed in." %>
+        すでにログインしています
+      <% else %>
+        <%= flash[:notice] %>
+      <% end %>
+    </p>
+  <% end %>
+
+  <% if flash[:alert] %>
+    <p class="error-message">
+      <%= flash[:alert] %>
+    </p>
+  <% end %>
+
+  <form action="/users/sign_in" method="post">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+    <div>
+      <label>ユーザー名 または メールアドレス</label>
+      <input
+        type="text"
+        name="user[login]"
+        required
+      >
+    </div>
+
+    <div>
+      <label>パスワード</label>
+      <input
+        type="password"
+        name="user[password]"
+        required
+      >
+    </div>
+
+    <button type="submit">
+      ログイン
+    </button>
+  </form>
+
+  <p>
+    <a href="/signup">
+      新規登録はこちら
+    </a>
+  </p>
+</div>

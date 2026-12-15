@@ -1,0 +1,317 @@
+<h1 class="title">📢 お知らせ</h1>
+
+<!-- 検索 -->
+
+<form action="/announcements" method="get" class="search-form">
+
+<input
+type="text"
+name="keyword"
+value="<%= params[:keyword] %>"
+placeholder="お知らせを検索"
+class="search-input"
+
+>
+
+  <button type="submit">
+    検索
+  </button>
+
+</form>
+
+<!-- メッセージ -->
+
+<% if flash[:alert] %>
+
+  <div class="error-message">
+    <%= flash[:alert] %>
+  </div>
+
+<% end %>
+
+<% if flash[:notice] %>
+
+  <div class="notice-message">
+    <%= flash[:notice] %>
+  </div>
+
+<% end %>
+
+<!-- ユーザーメニュー -->
+
+<div class="user-menu">
+
+  <p>
+    ログイン中: <%= current_user.user_name %>
+  </p>
+
+  <p>
+    <%= link_to "プロフィール", "/profile" %>
+  </p>
+
+  <p>
+    <%= link_to "🏠 ホームに戻る", "/home" %>
+  </p>
+
+<%= button_to "ログアウト",
+destroy_user_session_path,
+method: :delete %>
+
+</div>
+
+<!-- お知らせがない場合 -->
+
+<% if @posts.empty? %>
+
+  <p class="no-result">
+    お知らせはありません。
+  </p>
+
+<% end %>
+
+<!-- お知らせ一覧 -->
+
+<div class="chat-box">
+
+<% @posts.each do |post| %>
+
+
+<!-- お知らせだけ表示 -->
+<% next unless post.post_type == "お知らせ" %>
+
+
+<div class="post-type notice">
+  📢 お知らせ
+</div>
+
+
+<!-- 固定表示 -->
+<% if post.pinned? %>
+
+  <div class="pinned-label">
+    📌 固定されたお知らせ
+  </div>
+
+<% end %>
+
+
+<div class="message">
+
+
+  <!-- ユーザー情報 -->
+  <% user = User.find_by(user_name: post.user_name) %>
+
+  <div class="post-user">
+
+    <% if user&.icon&.attached? %>
+
+      <%= image_tag user.icon,
+          width: 45,
+          height: 45,
+          style: "border-radius: 50%; object-fit: cover;" %>
+
+    <% end %>
+
+    <h3>
+      <%= post.user_name %>
+    </h3>
+
+  </div>
+
+
+  <!-- お知らせ本文 -->
+  <p>
+    <%= post.content %>
+  </p>
+
+
+  <!-- 画像 -->
+  <% if post.images.attached? %>
+
+    <% post.images.each do |image| %>
+      <%= link_to url_for(image), target: "_blank" do %>
+
+        <%= image_tag image,
+            style: "max-width: 100px; max-height: 100px; object-fit: contain;" %>
+
+      <% end %>
+    <% end %>
+
+  <% end %>
+
+
+  
+  <!-- いいね -->
+  <%= render "likes", post: post %>
+
+  <!-- コメント部分：投稿後にここを更新する -->
+  <%= turbo_frame_tag "comments_post_#{post.id}" do %>
+
+    <!-- コメント数 -->
+    <h4>
+      💬 <%= post.comments.count %>件
+    </h4>
+
+    <!-- コメント一覧 -->
+    <% post.comments.each do |comment| %>
+      <div class="comment">
+        <strong>
+          <%= comment.user.user_name %>
+        </strong>
+
+        <p>
+          <%= comment.content %>
+        </p>
+
+        <small>
+          <%= comment.created_at.strftime("%m/%d %H:%M") %>
+
+          <% if comment.updated_at != comment.created_at %>
+            （編集済み）
+          <% end %>
+        </small>
+
+        <!-- 自分のコメントだけ編集・削除 -->
+        <% if comment.user == current_user %>
+         <%= link_to "✏️",
+              edit_comment_path(comment),
+              data: { turbo_frame: "_top" },
+              class: "comment-edit-btn" %>
+
+          <%= link_to "🗑️",
+              comment_path(comment),
+              data: { turbo_method: :delete },
+              class: "comment-delete-btn" %>
+        <% end %>
+      </div>
+    <% end %>
+
+    <!-- 質問・コメント入力 -->
+    <form
+      action="/posts/<%= post.id %>/comments"
+      method="post"
+      data-controller="ng-word"
+      data-ng-word-words-value="<%= NG_WORDS.to_json %>"
+    >
+      <%= hidden_field_tag :authenticity_token,
+          form_authenticity_token %>
+
+      <input
+        type="text"
+        name="content"
+        class="comment-input"
+        placeholder="質問・コメントを書く"
+        data-ng-word-target="input"
+        data-action="input->ng-word#check"
+      >
+
+      <p class="ng-word-warning" style="display: none;"></p>
+
+      <button type="submit">
+        送信
+      </button>
+    </form>
+
+  <% end %>
+
+
+
+  <!-- 投稿日時 -->
+  <small>
+
+    <%= post.created_at.strftime("%Y/%m/%d %H:%M") %>
+
+    <% if post.updated_at != post.created_at %>
+      （編集済み）
+    <% end %>
+
+  </small>
+
+
+  <!-- 自分のお知らせだけ編集・削除 -->
+  <% if post.user_name == current_user.user_name %>
+
+    <%= link_to "編集",
+        edit_post_path(post) %>
+
+    <%= button_to "削除",
+        post_path(post),
+        method: :delete,
+        form: { data: { turbo: true } } %>
+
+  <% end %>
+
+
+  <!-- 先生だけ固定・解除 -->
+  <% if current_user.teacher? %>
+
+    <% if post.pinned? %>
+
+      <%= button_to "📌 固定解除",
+          pin_post_path(post),
+          method: :patch %>
+
+    <% else %>
+
+      <%= button_to "📌 固定する",
+          pin_post_path(post),
+          method: :patch %>
+
+    <% end %>
+
+  <% end %>
+
+
+</div>
+
+
+<% end %>
+
+</div>
+
+<!-- 先生だけお知らせ投稿フォームを表示 -->
+
+<% if current_user.teacher? %>
+
+  <p class="post-form-label">
+    📢 お知らせを投稿
+  </p>
+
+  <form
+    action="/announcements"
+    method="post"
+    enctype="multipart/form-data"
+    class="message-form"
+  >
+
+
+<%= hidden_field_tag :authenticity_token,
+    form_authenticity_token %>
+
+
+<input
+  type="text"
+  name="message"
+  placeholder="お知らせを入力"
+  class="message-input"
+>
+
+
+<input
+  type="file"
+  name="image"
+  accept="image/*"
+>
+
+
+<button
+  type="submit"
+  class="send-button"
+>
+  送信
+</button>
+
+
+  </form>
+
+<% end %>

@@ -1,0 +1,3 @@
+<%= turbo_stream.replace "like_#{@post.id}" do %>
+  <%= render "likes", post: @post %>
+<% end %>

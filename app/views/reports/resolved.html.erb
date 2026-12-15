@@ -1,0 +1,64 @@
+<h1>✅ 対応済みの通報履歴</h1>
+
+<p>
+  <%= link_to "🏠 ホームに戻る", home_path %>
+</p>
+
+<p>
+  <%= link_to "🚨 未対応の通報を見る", reports_path %>
+</p>
+
+<hr>
+
+<% if @reports.any? %>
+  <% @reports.each do |report| %>
+    <div class="report-box">
+      <h3>通報内容</h3>
+
+      <p>
+        <strong>通報されたユーザー：</strong>
+        <%= report.reported_user_name %>
+      </p>
+
+      <p>
+        <strong>通報された投稿：</strong><br>
+        <%= report.reported_content %>
+      </p>
+
+      <p>
+        <strong>通報理由：</strong>
+        <%= report.reason %>
+      </p>
+
+      <p>
+        <strong>通報したユーザー：</strong>
+        <%= report.user.user_name %>
+      </p>
+
+      <p>
+        <strong>投稿日時：</strong>
+        <% if report.reported_created_at.present? %>
+          <%= report.reported_created_at.strftime("%Y/%m/%d %H:%M") %>
+        <% else %>
+          不明
+        <% end %>
+      </p>
+
+      <p>
+        <strong>通報日時：</strong>
+        <%= report.created_at.strftime("%Y/%m/%d %H:%M") %>
+      </p>
+
+      <p>
+        <strong>対応状況：</strong>
+        <%= report.status %>
+      </p>
+
+      <p>✅ 対応済みです</p>
+    </div>
+
+    <hr>
+  <% end %>
+<% else %>
+  <p>対応済みの通報はありません。</p>
+<% end %>

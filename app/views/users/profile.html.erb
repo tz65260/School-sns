@@ -1,0 +1,56 @@
+<h1 class="title">
+  👤 プロフィール
+</h1>
+
+<div class="profile-box">
+
+  <h2>
+    ユーザー名：@<%= @user.user_name %>
+  </h2>
+
+  <h3>アイコンを選択してください</h3>
+
+  <%= form_with url: profile_path, method: :patch do %>
+
+    <div class="icon-selection">
+
+      <label class="icon-option">
+        <%= radio_button_tag :icon_type, "none",
+            @user.icon_type == "none" %>
+
+        <%= image_tag "/icon_none.png" %>
+
+        <span>未選択</span>
+      </label>
+
+
+      <label class="icon-option">
+        <%= radio_button_tag :icon_type, "boy",
+            @user.icon_type == "boy" %>
+
+        <%= image_tag "/icon_boy.png" %>
+
+        <span>アイコン1</span>
+      </label>
+
+
+      <label class="icon-option">
+        <%= radio_button_tag :icon_type, "girl",
+            @user.icon_type == "girl" %>
+
+        <%= image_tag "/icon_girl.png" %>
+
+        <span>アイコン2</span>
+      </label>
+
+    </div>
+
+    <%= submit_tag "保存する", class: "save-profile-button" %>
+
+  <% end %>
+
+</div>
+
+<div class="profile-back">
+  <%= link_to "学校用SNSに戻る", home_path %>
+</div>

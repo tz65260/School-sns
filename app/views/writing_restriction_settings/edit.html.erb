@@ -1,0 +1,50 @@
+<h1>書き込み時間制限の設定</h1>
+
+<p>投稿とコメントの書き込みを制限する時間を設定します。</p>
+
+<% if notice.present? %>
+  <p style="color: green;"><%= notice %></p>
+<% end %>
+
+<% if alert.present? %>
+  <p style="color: red;"><%= alert %></p>
+<% end %>
+
+<%= form_with model: @setting,
+              url: writing_restriction_settings_path,
+              method: :patch do |f| %>
+
+  <div>
+    <%= f.label :start_hour, "開始時刻（時）" %>
+    <%= f.number_field :start_hour, min: 0, max: 23, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :start_minute, "開始時刻（分）" %>
+    <%= f.number_field :start_minute, min: 0, max: 59, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :end_hour, "終了時刻（時）" %>
+    <%= f.number_field :end_hour, min: 0, max: 23, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :end_minute, "終了時刻（分）" %>
+    <%= f.number_field :end_minute, min: 0, max: 59, required: true %>
+  </div>
+
+  <div>
+    <%= f.label :weekdays_only, "平日（月〜金）のみ制限する" %>
+    <%= f.check_box :weekdays_only %>
+  </div>
+
+  <div>
+    <%= f.submit "設定を保存する" %>
+  </div>
+
+<% end %>
+
+<p>
+  <%= link_to "ホームに戻る", home_path %>
+</p>

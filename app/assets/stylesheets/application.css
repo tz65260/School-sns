@@ -1,0 +1,615 @@
+body {
+  background: #f5f5f5;
+  font-family:
+    "Hiragino Sans",
+    "Yu Gothic",
+    sans-serif;
+}
+
+/* ログイン画面 */
+.login-container {
+  width: 350px;
+  margin: 100px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+.logout-btn {
+  width: auto;
+  padding: 8px 16px;
+}
+
+/* 新規登録画面 */
+.signup-container {
+  width: 350px;
+  margin: 100px auto;
+  background: white;
+  padding: 30px;
+  border-radius: 10px;
+}
+
+/* 共通 */
+label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.login-container input,
+.signup-container input,
+.message-input {
+  width: 100%;
+  height: 35px;
+  margin-bottom: 15px;
+}
+
+button {
+  height: 40px;
+  background: #3b82f6;
+  color: white;
+  border: none;
+  border-radius: 5px;
+}
+p {
+  text-align: center;
+  margin-top: 15px;
+}
+
+a {
+  color: #3b82f6;
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}
+
+.post {
+  width: 500px;
+  margin: 20px auto;
+  background: white;
+  padding: 20px;
+  border-radius: 10px;
+}
+
+.title {
+  text-align: center;
+  margin-top: 30px;
+}
+
+.chat-box {
+  max-width: 700px;
+  margin: 20px auto 100px;
+}
+
+.message {
+  background: white;
+  padding: 15px;
+  margin-bottom: 15px;
+  border-radius: 10px;
+}
+
+.message-form {
+  position: fixed;
+  bottom: 0;
+  left: 0;
+
+  width: 100%;
+  background: white;
+
+  padding: 15px;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+
+  box-shadow: 0 -2px 10px rgba(0,0,0,0.1);
+}
+
+.message-input {
+  flex: 5;
+
+  height: 45px;
+
+  padding: 0 10px;
+
+  border-radius: 10px;
+  border: 1px solid #ccc;
+
+  font-size: 16px;
+}
+
+.send-button {
+  width: 100%;
+  height: 45px;
+
+  border: none;
+  border-radius: 10px;
+
+  background: #3b82f6;
+  color: white;
+
+  font-size: 16px;
+}
+
+.error {
+  color: red;
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.error-box {
+  background: #ffe5e5;
+  border: 1px solid red;
+  color: red;
+  padding: 10px;
+  margin-bottom: 15px;
+  border-radius: 8px;
+}
+
+.success-message {
+  color: green;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.error-message {
+  color: red;
+  background-color: #ffe5e5;
+  border: 1px solid red;
+  padding: 10px;
+  border-radius: 8px;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.success-message {
+  color: green;
+  text-align: center;
+  margin-bottom: 15px;
+}
+
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  margin-top: 5px;
+}
+
+.like-button form {
+  margin: 0;
+}
+
+.like-btn {
+  width: auto !important;
+  height: auto !important;
+  background: none !important;
+  color: black !important;
+  border: none;
+  padding: 0;
+  cursor: pointer;
+  font-size: 18px;
+}
+.comment {
+  margin-bottom: 10px;
+  padding: 10px;
+  border-left: 2px solid #ddd;
+}
+
+.comment-delete-btn {
+  width: auto !important;
+  background: none !important;
+  border: none;
+  cursor: pointer;
+  padding: 0;
+}
+
+.comment-edit-btn,
+.comment-delete-btn {
+  text-decoration: none;
+  margin-left: 8px;
+  font-size: 18px;
+}
+
+.comment-delete-btn form {
+  display: inline;
+}
+
+.comment-input {
+  width: 250px;
+  margin-bottom: 0;
+}
+
+.like-button form {
+  display: inline-block;
+  margin: 0;
+}
+
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.like-button {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.like-form {
+  display: inline;
+  margin: 0;
+}
+
+.like-form button {
+  margin: 0;
+}
+
+.like-count {
+  display: inline;
+}
+
+.search-form {
+  display: flex;
+  justify-content: center;
+  gap: 10px;
+  margin: 20px auto;
+}
+
+.search-input {
+  width: 300px;
+  height: 40px;
+  padding: 0 10px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+}
+
+.no-result {
+  text-align: center;
+  color: #666;
+  margin: 20px 0;
+  font-size: 18px;
+}
+
+.all-posts-btn {
+  display: inline-block;
+  margin: 10px auto 20px;
+  padding: 8px 16px;
+  background: #3b82f6;
+  color: white;
+  text-decoration: none;
+  border-radius: 8px;
+}
+
+.all-posts-btn:hover {
+  background: #2563eb;
+  text-decoration: none;
+}
+
+.post-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.post-user h3 {
+  margin: 0;
+}
+
+.notification-box {
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 15px;
+  background: white;
+  border-radius: 10px;
+}
+
+.notification-box h2 {
+  margin-top: 0;
+}
+
+.notification-box p {
+  text-align: left;
+  margin: 8px 0;
+}
+
+.post-type {
+  font-weight: bold;
+  margin-bottom: 8px;
+}
+
+.post-type.notice {
+  font-size: 18px;
+}
+
+.post-form-label {
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.notice-message {
+  max-width: 700px;
+  margin: 15px auto;
+  padding: 10px;
+  background: #e8f5e9;
+  border-radius: 8px;
+  text-align: center;
+}
+
+/* =========================
+   相談・報告ページ
+   ========================= */
+
+.consultation-form {
+  width: 90%;
+  max-width: 700px;
+  margin: 30px auto;
+  padding: 25px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.consultation-form h2 {
+  margin-top: 0;
+}
+
+.consultation-form textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: 12px;
+  margin: 10px 0;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 16px;
+  resize: vertical;
+}
+
+.consultation-form button {
+  width: 100%;
+  padding: 12px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+.consultation-form button:hover {
+  opacity: 0.9;
+}
+
+
+/* 相談一覧 */
+
+.consultation-box {
+  width: 90%;
+  max-width: 700px;
+  margin: 20px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.consultation-box h3 {
+  margin-top: 0;
+}
+
+.consultation-box p {
+  white-space: pre-wrap;
+  line-height: 1.6;
+}
+
+.consultation-box small {
+  color: #777;
+}
+
+
+/* 先生からの返信 */
+
+.reply-box {
+  margin-top: 20px;
+  padding: 15px;
+  background: #f3f6fa;
+  border-radius: 10px;
+}
+
+.reply-box h4 {
+  margin-top: 0;
+}
+
+.reply {
+  padding: 10px;
+  margin-top: 10px;
+  background: white;
+  border-radius: 8px;
+}
+
+.reply p {
+  margin: 5px 0;
+}
+
+
+/* 返信フォーム */
+
+.consultation-box form {
+  margin-top: 15px;
+}
+
+.consultation-box textarea {
+  width: 100%;
+  min-height: 80px;
+  padding: 10px;
+  box-sizing: border-box;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+  resize: vertical;
+}
+
+.consultation-box form button {
+  margin-top: 8px;
+  padding: 10px 20px;
+  border: none;
+  border-radius: 8px;
+  background: #3b82f6;
+  color: white;
+  cursor: pointer;
+}
+
+/* ================================
+   メインメニュー
+================================ */
+
+.main-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 25px;
+  margin: 40px auto;
+  width: 100%;
+}
+
+.menu-button {
+  width: 180px;
+  height: 180px;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  background: white;
+  border-radius: 20px;
+
+  text-decoration: none;
+  font-size: 20px;
+  font-weight: bold;
+
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+
+  transition: 0.2s;
+}
+
+.menu-button:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 7px 18px rgba(0, 0, 0, 0.18);
+}
+
+/* ================================
+   プロフィール・ログアウト
+================================ */
+
+.account-menu {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 20px;
+  margin-top: 10px;
+}
+
+.profile-link {
+  font-size: 16px;
+  text-decoration: none;
+}
+
+.logout-button {
+  width: 110px;
+  height: 42px;
+
+  border: none;
+  border-radius: 10px;
+
+  font-size: 14px;
+  font-weight: bold;
+
+  cursor: pointer;
+
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.12);
+}
+
+/* ================================
+   プロフィール
+================================ */
+
+.profile-box {
+  width: 700px;
+  max-width: 90%;
+  margin: 40px auto;
+  padding: 30px;
+  background: white;
+  border-radius: 20px;
+  text-align: center;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+.profile-box h2 {
+  margin-bottom: 30px;
+}
+
+.profile-box h3 {
+  margin-bottom: 20px;
+}
+
+.icon-selection {
+  display: flex;
+  justify-content: center;
+  gap: 35px;
+  margin: 25px 0 35px;
+}
+
+.icon-option {
+  width: 150px;
+  padding: 15px;
+  border: 3px solid transparent;
+  border-radius: 18px;
+  cursor: pointer;
+  transition: 0.2s;
+}
+
+.icon-option:hover {
+  transform: translateY(-4px);
+  background: #f5f5f5;
+}
+
+.icon-option input {
+  margin-bottom: 10px;
+}
+
+.icon-option img {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+}
+
+.icon-option span {
+  display: block;
+  font-weight: bold;
+}
+
+.save-profile-button {
+  padding: 12px 35px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.profile-back {
+  text-align: center;
+  margin-top: 20px;
+}
+
+.post-icon {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  object-fit: cover;
+  flex-shrink: 0;
+}

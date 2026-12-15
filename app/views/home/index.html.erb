@@ -1,0 +1,89 @@
+<h1 class="title">
+  学校用SNS
+</h1>
+
+<div class="notification-box">
+  <h2>🔔 通知</h2>
+
+  <% if @notifications.any? %>
+
+  <% @notifications.each do |notification| %>
+    <p><%= notification %></p>
+  <% end %>
+
+  <%= button_to "通知を確認済みにする",
+      clear_notifications_path,
+      method: :delete %>
+
+<% else %>
+
+  <p>通知はありません</p>
+
+<% end %>
+</div>
+
+<% if flash[:alert] %>
+  <div class="error-message">
+    <%= flash[:alert] %>
+  </div>
+<% end %>
+
+<% if flash[:notice] %>
+  <div class="notice-message">
+    <%= flash[:notice] %>
+  </div>
+<% end %>
+
+<div class="main-menu">
+  <%= link_to announcements_path, class: "menu-button" do %>
+    📢<br>
+    お知らせを見る
+  <% end %>
+
+  <%= link_to posts_path, class: "menu-button" do %>
+    💬<br>
+    交流を見る
+  <% end %>
+
+  <%= link_to consultations_path, class: "menu-button" do %>
+    🆘<br>
+    相談・報告
+  <% end %>
+<% if current_user.teacher? %>
+  <div class="report-menu">
+    <h3>🚨 通報管理</h3>
+
+    <p>
+      <%= link_to "📋 未対応の通報を見る", reports_path %>
+    </p>
+
+    <p>
+      <%= link_to "✅ 対応済みの履歴を見る", resolved_reports_path %>
+    </p>
+  </div>
+<% end %>
+</div>
+<% if current_user.teacher? %>
+  <div class="teacher-settings">
+    <%= link_to "⚙️ 書き込み時間制限の設定",
+        edit_writing_restriction_settings_path %>
+  </div>
+<% end %>
+
+
+<div class="user-menu">
+
+  <p>
+    ログイン中: <%= current_user.user_name %>
+  </p>
+
+</div>
+  <div class="account-menu">
+  <%= link_to "プロフィール", profile_path, class: "profile-link" %>
+
+  <%= button_to "ログアウト",
+      destroy_user_session_path,
+      method: :delete,
+      class: "logout-button" %>
+
+</div>

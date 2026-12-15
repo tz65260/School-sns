@@ -1,0 +1,67 @@
+<div class="signup-container">
+  <h1>新規登録</h1>
+
+  <% if flash[:alert] %>
+    <div class="error-box">
+      <% flash[:alert].each do |message| %>
+        <p><%= message %></p>
+      <% end %>
+    </div>
+  <% end %>
+
+  <form action="/signup" method="post">
+    <%= hidden_field_tag :authenticity_token, form_authenticity_token %>
+
+    <div>
+      <label>ユーザー名</label>
+      <input type="text" name="user[user_name]" required>
+    </div>
+
+    <div>
+      <label>メールアドレス</label>
+      <input type="email" name="user[email]" required>
+    </div>
+
+    <div>
+      <label>パスワード</label>
+      <input type="password" name="user[password]" required>
+    </div>
+
+    <div>
+      <label>パスワード確認</label>
+      <input type="password" name="user[password_confirmation]" required>
+    </div>
+
+    <!-- アカウント種類 -->
+    <div>
+      <label>アカウント種類</label>
+
+      <div>
+        <input
+          type="radio"
+          name="user[role]"
+          value="student"
+          checked
+        >
+        <label>生徒</label>
+      </div>
+
+      <div>
+        <input
+          type="radio"
+          name="user[role]"
+          value="teacher"
+        >
+        <label>先生</label>
+      </div>
+    </div>
+
+    <button type="submit">
+      登録
+    </button>
+  </form>
+
+  <p>
+    <a href="/">ログインはこちら</a>
+  </p>
+</div>

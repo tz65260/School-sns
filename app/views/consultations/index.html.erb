@@ -1,0 +1,146 @@
+<h1 class="title">
+  🆘 相談・報告
+</h1>
+
+<div class="user-menu">
+  <%= link_to "学校用SNSに戻る", home_path %>
+</div>
+
+
+<% if current_user.student? %>
+
+  <!-- 生徒用：相談・報告を送る -->
+  <div class="consultation-form">
+    <h2>相談・報告を送る</h2>
+
+    <form action="/consultations" method="post">
+  <%= hidden_field_tag :authenticity_token,
+      form_authenticity_token %>
+
+  <h3>送りたい先生を選択してください</h3>
+
+  <div class="teacher-list">
+    <% @teachers.each do |teacher| %>
+      <label class="teacher-option">
+        <input
+          type="checkbox"
+          name="teacher_ids[]"
+          value="<%= teacher.id %>"
+        >
+
+        <%= teacher.user_name %>
+      </label>
+    <% end %>
+  </div>
+
+  <textarea
+    name="content"
+    placeholder="相談や報告を入力してください"
+    rows="5"
+    required
+  ></textarea>
+
+  <button type="submit">
+    送信する
+  </button>
+</form>
+  </div>
+
+  <h2>自分が送った相談・報告</h2>
+
+<% else %>
+
+  <!-- 先生用 -->
+  <h2>生徒からの相談・報告</h2>
+
+<% end %>
+
+
+<% if @consultations.empty? %>
+
+  <p>相談・報告はありません。</p>
+
+<% else %>
+
+  <% @consultations.each do |consultation| %>
+
+    <div class="consultation-box">
+
+      <h3>
+        <%= consultation.user.user_name %> さん
+      </h3>
+
+      <p>
+        <%= consultation.content %>
+      </p>
+
+      <small>
+        <%= consultation.created_at.strftime("%Y/%m/%d %H:%M") %>
+      </small>
+
+
+      <!-- 先生からの返信 -->
+      <% if consultation.consultation_replies.any? %>
+
+        <div class="reply-box">
+
+          <h4>先生からの返信</h4>
+
+          <% consultation.consultation_replies.each do |reply| %>
+
+            <div class="reply">
+
+              <p>
+                <strong>
+                  <%= reply.user.user_name %>
+                </strong>
+              </p>
+
+              <p>
+                <%= reply.content %>
+              </p>
+
+              <small>
+                <%= reply.created_at.strftime("%Y/%m/%d %H:%M") %>
+              </small>
+
+            </div>
+
+          <% end %>
+
+        </div>
+
+      <% end %>
+
+
+      <!-- 先生だけ返信できる -->
+      <% if current_user.teacher? %>
+
+        <form
+          action="/consultations/<%= consultation.id %>/replies"
+          method="post"
+        >
+
+          <%= hidden_field_tag :authenticity_token,
+              form_authenticity_token %>
+
+          <textarea
+            name="content"
+            placeholder="この相談に返信する"
+            rows="3"
+            required
+          ></textarea>
+
+          <button type="submit">
+            返信する
+          </button>
+
+        </form>
+
+      <% end %>
+
+    </div>
+
+  <% end %>
+
+<% end %>

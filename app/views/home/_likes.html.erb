@@ -1,0 +1,15 @@
+<div id="like_<%= post.id %>" class="like-button">
+  <% if post.likes.exists?(user: current_user) %>
+    <%= button_to "👍",
+        like_post_path(post),
+        method: :delete,
+        class: "like-btn" %>
+  <% else %>
+    <%= button_to "👍",
+        like_post_path(post),
+        method: :post,
+        class: "like-btn" %>
+  <% end %>
+
+  <span><%= post.likes.count %></span>
+</div>

@@ -1,0 +1,69 @@
+<h1>🚨 通報履歴</h1>
+
+<%= link_to "🏠 ホームに戻る", home_path %>
+<p>
+  <%= link_to "✅ 対応済みの履歴を見る", resolved_reports_path %>
+</p>
+<hr>
+
+<% if @reports.any? %>
+  <% @reports.each do |report| %>
+    <div class="report-box">
+
+      <h3>通報内容</h3>
+
+      <p>
+        <strong>通報されたユーザー：</strong>
+        <%= report.reported_user_name %>
+      </p>
+
+      <p>
+        <strong>通報された投稿：</strong><br>
+        <%= report.reported_content %>
+      </p>
+
+      <p>
+        <strong>通報理由：</strong>
+        <%= report.reason %>
+      </p>
+
+      <p>
+        <strong>通報したユーザー：</strong>
+        <%= report.user.user_name %>
+      </p>
+
+      <p>
+        <strong>投稿日時：</strong>
+        <% if report.reported_created_at.present? %>
+          <%= report.reported_created_at.strftime("%Y/%m/%d %H:%M") %>
+        <% else %>
+          不明
+        <% end %>
+      </p>
+
+      <p>
+        <strong>通報日時：</strong>
+        <%= report.created_at.strftime("%Y/%m/%d %H:%M") %>
+      </p>
+
+      <p>
+         <strong>対応状況：</strong>
+         <%= report.status %>
+      </p>
+
+      <% if report.status != "対応済み" %>
+        <%= button_to "対応済みにする",
+          resolve_report_path(report),
+          method: :patch,
+          data: { turbo_confirm: "この通報を対応済みにしますか？" } %>
+        <% else %>
+          <p>✅ 対応済みです</p>
+        <% end %>
+
+    </div>
+
+      <hr>
+      <% end %>
+        <% else %>
+         <p>通報履歴はありません。</p>
+<% end %>
